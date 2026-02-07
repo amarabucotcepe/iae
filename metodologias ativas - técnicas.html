@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toolkit de Aprendizagem Ativa: Controle Externo & Direito Administrativo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            height: 300px;
+            max-height: 300px;
+            margin: 0 auto;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .transition-all {
+            transition-property: all;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 300ms;
+        }
+
+        .hidden-section {
+            display: none;
+        }
+
+        .active-tab {
+            border-bottom: 2px solid #0f172a;
+            color: #0f172a;
+            font-weight: 600;
+        }
+
+        .inactive-tab {
+            color: #64748b;
+        }
+
+        .pro-bullet::before {
+            content: "✓";
+            color: #16a34a;
+            margin-right: 8px;
+            font-weight: bold;
+        }
+
+        .con-bullet::before {
+            content: "✕";
+            color: #dc2626;
+            margin-right: 8px;
+            font-weight: bold;
+        }
+
+    </style>
+    <!-- Chosen Palette: Slate & Warm Gray (Minimalist/Professional) -->
+    <!-- Application Structure Plan: 
+         1. Overview Dashboard: Visual summary of strategy types (Chart.js) to show variety.
+         2. Filterable Repository: Main navigation mechanism. Cards with tags for quick scanning.
+         3. Active Lab (Detail View): Dedicated space to "study" a specific strategy with deep focus on the Contextual Example.
+         4. Decision Matrix: A comparator to help teachers choose between similar techniques.
+         The structure moves from high-level categorization to deep-dive specifics, facilitating both planning (browsing) and execution (studying the example).
+    -->
+    <!-- Visualization & Content Choices:
+         - Doughnut Chart: To visualize the balance of interaction types (Individual vs Group vs Class). Goal: Inform balance.
+         - Interactive Cards: For the 20 strategies. Goal: Organize & Explore.
+         - Dynamic DOM Injection: For details and comparisons. Goal: Clarity without page reloads.
+         - Comparison Table: Side-by-side view. Goal: Compare pros/cons.
+         - Context: Control External & Admin Law specific examples highlighted.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+</head>
+
+<body class="bg-slate-50 min-h-screen flex flex-col">
+
+    <!-- Navigation / Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <span class="text-2xl font-bold text-slate-800 tracking-tight">🎓 ActiveLaw<span
+                            class="text-slate-500 font-light">Toolkit</span></span>
+                </div>
+                <nav class="hidden md:flex space-x-8">
+                    <button onclick="scrollToSection('overview')"
+                        class="text-slate-600 hover:text-slate-900 px-3 py-2 text-sm font-medium">Visão Geral</button>
+                    <button onclick="scrollToSection('explorer')"
+                        class="text-slate-600 hover:text-slate-900 px-3 py-2 text-sm font-medium">Explorador</button>
+                    <button onclick="scrollToSection('comparator')"
+                        class="text-slate-600 hover:text-slate-900 px-3 py-2 text-sm font-medium">Comparador</button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12 w-full">
+
+        <!-- Intro Section -->
+        <section class="text-center max-w-3xl mx-auto">
+            <h1 class="text-4xl font-extrabold text-slate-900 sm:text-5xl mb-4">Estratégias de Aprendizagem Ativa</h1>
+            <p class="text-lg text-slate-600">
+                Um guia interativo para professores de <strong>Controle Externo</strong> e <strong>Direito
+                    Administrativo</strong>.
+                Explore 20 técnicas para engajar alunos, desde reflexões rápidas até simulações complexas de tribunais.
+            </p>
+        </section>
+
+        <!-- Section 1: Data Overview -->
+        <section id="overview" class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 md:p-8">
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-800 mb-3">Distribuição das Dinâmicas</h2>
+                    <p class="text-slate-600 mb-4">
+                        Este painel visualiza como as 20 estratégias do manual se distribuem por tipo de interação
+                        social.
+                        Utilize este gráfico para equilibrar seu plano de aula: se você já tem muitas atividades em
+                        grupo,
+                        considere adicionar momentos de reflexão individual ou debates com a turma toda.
+                    </p>
+                    <div class="space-y-3">
+                        <div class="flex items-center">
+                            <span class="w-3 h-3 rounded-full bg-blue-500 mr-2"></span>
+                            <span class="text-sm text-slate-700"><strong>Individual/Pares:</strong> Foco em metacognição
+                                e troca rápida.</span>
+                        </div>
+                        <div class="flex items-center">
+                            <span class="w-3 h-3 rounded-full bg-emerald-500 mr-2"></span>
+                            <span class="text-sm text-slate-700"><strong>Pequenos Grupos:</strong> Colaboração e
+                                construção coletiva.</span>
+                        </div>
+                        <div class="flex items-center">
+                            <span class="w-3 h-3 rounded-full bg-amber-500 mr-2"></span>
+                            <span class="text-sm text-slate-700"><strong>Turma Toda:</strong> Debates, votações e
+                                simulações plenárias.</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex justify-center items-center bg-slate-50 rounded-lg p-4">
+                    <div class="chart-container">
+                        <canvas id="typeChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Strategy Explorer -->
+        <section id="explorer">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-6 border-b border-slate-200 pb-4">
+                <div class="max-w-2xl">
+                    <h2 class="text-2xl font-bold text-slate-800">Explorador de Estratégias</h2>
+                    <p class="text-slate-600 mt-2">
+                        Utilize os filtros abaixo para encontrar a técnica ideal para o seu objetivo pedagógico.
+                        Clique em qualquer cartão para abrir o "Laboratório de Detalhes" e ver exemplos aplicados à Lei
+                        14.133, Lei de Improbidade e auditorias do TCU.
+                    </p>
+                </div>
+                <div class="mt-4 md:mt-0 flex space-x-2 overflow-x-auto pb-2 md:pb-0">
+                    <button onclick="filterStrategies('all')"
+                        class="filter-btn bg-slate-800 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-slate-700 transition-colors">Todos</button>
+                    <button onclick="filterStrategies('Individual/Pares')"
+                        class="filter-btn bg-white text-slate-600 border border-slate-300 px-4 py-2 rounded-lg text-sm font-medium hover:bg-slate-50 transition-colors">Individual/Pares</button>
+                    <button onclick="filterStrategies('Pequenos Grupos')"
+                        class="filter-btn bg-white text-slate-600 border border-slate-300 px-4 py-2 rounded-lg text-sm font-medium hover:bg-slate-50 transition-colors">Grupos</button>
+                    <button onclick="filterStrategies('Turma Toda')"
+                        class="filter-btn bg-white text-slate-600 border border-slate-300 px-4 py-2 rounded-lg text-sm font-medium hover:bg-slate-50 transition-colors">Turma
+                        Toda</button>
+                </div>
+            </div>
+
+            <!-- Grid Container -->
+            <div id="cardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Cards will be injected here via JS -->
+            </div>
+        </section>
+
+        <!-- Section 3: Active Detail Lab (Modal-like interaction within flow) -->
+        <section id="detailLab"
+            class="hidden-section bg-white border-l-4 border-slate-800 shadow-lg rounded-r-xl my-8 scroll-mt-24">
+            <div class="p-6 md:p-8">
+                <div class="flex justify-between items-start mb-6">
+                    <div>
+                        <span id="detailType"
+                            class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 mb-2">TIPO</span>
+                        <h3 id="detailTitle" class="text-3xl font-bold text-slate-900">Título da Estratégia</h3>
+                    </div>
+                    <button onclick="closeDetail()"
+                        class="text-slate-400 hover:text-red-500 text-2xl font-bold">&times;</button>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Column 1: Core Concept -->
+                    <div class="md:col-span-2 space-y-6">
+                        <div>
+                            <h4 class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-2">Definição &
+                                Aplicação</h4>
+                            <p id="detailDef" class="text-slate-700 leading-relaxed mb-4">Definição aqui.</p>
+                            <div class="bg-blue-50 border border-blue-100 rounded-lg p-4">
+                                <h5 class="text-blue-800 font-semibold text-sm mb-1">Cenário Ideal</h5>
+                                <p id="detailScenario" class="text-blue-700 text-sm">Cenário aqui.</p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-2">Exemplo Prático
+                                (Direito/Controle)</h4>
+                            <div class="bg-slate-50 border border-slate-200 rounded-lg p-5 relative overflow-hidden">
+                                <div class="absolute top-0 right-0 p-2 opacity-10 text-4xl">⚖️</div>
+                                <p id="detailExample" class="text-slate-800 font-medium italic">Exemplo aqui.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Column 2: Analysis -->
+                    <div class="bg-slate-50 rounded-lg p-5 border border-slate-100 h-fit">
+                        <h4 class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-3">Análise Rápida</h4>
+
+                        <div class="mb-4">
+                            <span class="block text-xs font-semibold text-green-700 mb-1">VANTAGENS</span>
+                            <ul id="detailPros" class="text-sm text-slate-600 space-y-1">
+                                <!-- Lists injected via JS -->
+                            </ul>
+                        </div>
+
+                        <div class="mb-6">
+                            <span class="block text-xs font-semibold text-red-700 mb-1">DESVANTAGENS</span>
+                            <ul id="detailCons" class="text-sm text-slate-600 space-y-1">
+                                <!-- Lists injected via JS -->
+                            </ul>
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-200">
+                            <span class="block text-xs font-semibold text-slate-400 mb-1">REFERÊNCIA</span>
+                            <p id="detailRef" class="text-xs text-slate-500 italic">Autor, Ano</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Comparator -->
+        <section id="comparator" class="bg-slate-100 rounded-xl p-6 md:p-8">
+            <h2 class="text-2xl font-bold text-slate-800 mb-2">Matriz de Comparação</h2>
+            <p class="text-slate-600 mb-6">
+                Está em dúvida? Selecione duas estratégias abaixo para comparar lado a lado seus pontos fortes, fracos e
+                complexidade de aplicação.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                <select id="select1" onchange="updateComparison()"
+                    class="block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 p-3 bg-white">
+                    <option value="" disabled selected>Selecionar Estratégia A</option>
+                    <!-- Options injected JS -->
+                </select>
+                <select id="select2" onchange="updateComparison()"
+                    class="block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 p-3 bg-white">
+                    <option value="" disabled selected>Selecionar Estratégia B</option>
+                    <!-- Options injected JS -->
+                </select>
+            </div>
+
+            <div id="comparisonResult"
+                class="hidden-section bg-white rounded-lg shadow-sm border border-slate-200 overflow-hidden">
+                <div class="grid grid-cols-2 divide-x divide-slate-200">
+                    <!-- Side A -->
+                    <div class="p-6">
+                        <h3 id="compTitle1" class="text-lg font-bold text-slate-900 mb-2 text-center"></h3>
+                        <div class="text-xs text-center text-slate-500 uppercase tracking-wide mb-4" id="compType1">
+                        </div>
+
+                        <div class="space-y-4">
+                            <div>
+                                <h4 class="text-xs font-bold text-green-600 uppercase">Principal Vantagem</h4>
+                                <p id="compPro1" class="text-sm text-slate-700"></p>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-red-600 uppercase">Principal Desafio</h4>
+                                <p id="compCon1" class="text-sm text-slate-700"></p>
+                            </div>
+                            <div class="bg-slate-50 p-3 rounded">
+                                <h4 class="text-xs font-bold text-slate-500 uppercase mb-1">Cenário</h4>
+                                <p id="compScenario1" class="text-xs text-slate-600"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Side B -->
+                    <div class="p-6">
+                        <h3 id="compTitle2" class="text-lg font-bold text-slate-900 mb-2 text-center"></h3>
+                        <div class="text-xs text-center text-slate-500 uppercase tracking-wide mb-4" id="compType2">
+                        </div>
+
+                        <div class="space-y-4">
+                            <div>
+                                <h4 class="text-xs font-bold text-green-600 uppercase">Principal Vantagem</h4>
+                                <p id="compPro2" class="text-sm text-slate-700"></p>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-red-600 uppercase">Principal Desafio</h4>
+                                <p id="compCon2" class="text-sm text-slate-700"></p>
+                            </div>
+                            <div class="bg-slate-50 p-3 rounded">
+                                <h4 class="text-xs font-bold text-slate-500 uppercase mb-1">Cenário</h4>
+                                <p id="compScenario2" class="text-xs text-slate-600"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-800 text-slate-400 py-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-sm">Baseado no manual de Estratégias de Aprendizagem Ativa.</p>
+            <p class="text-xs mt-2">Focado em Controle Externo & Direito Administrativo.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- DATA SOURCE ---
+        // Based on the provided Manual
+        const strategies = [
+            {
+                id: 1,
+                title: "Minute Papers",
+                type: "Individual/Pares",
+                def: "Atividade breve de escrita no final da aula onde alunos respondem a perguntas sobre o aprendizado.",
+                scenario: "Final de aulas expositivas densas ou após introdução de conceitos complexos.",
+                pros: ["Feedback imediato", "Estimula metacognição", "Rápido"],
+                cons: ["Pode ser repetitivo", "Exige análise rápida do professor"],
+                example: "Fim da aula sobre Nova Lei de Licitações: 'Qual foi o ponto mais confuso sobre a fase preparatória?'",
+                ref: "Angelo, T. A., & Cross, K. P. (1993)"
+            },
+            {
+                id: 2,
+                title: "Post-it Parade",
+                type: "Pequenos Grupos",
+                def: "Participantes escrevem ideias em notas adesivas e colam em paredes para visualização coletiva.",
+                scenario: "Brainstorming, categorização de conceitos ou levantamento de problemas.",
+                pros: ["Visual e democrático", "Permite movimentação física", "Participação simultânea"],
+                cons: ["Logística de material", "Caótico com turmas grandes"],
+                example: "Cartazes 'Poder de Polícia' vs 'Poder Disciplinar'. Alunos colam exemplos práticos em cada um.",
+                ref: "Gray, D., et al. (2010)"
+            },
+            {
+                id: 3,
+                title: "Think-Pair-Share",
+                type: "Individual/Pares",
+                def: "Alunos pensam sozinhos, discutem com um par e compartilham com a turma.",
+                scenario: "Discussão de conceitos fundamentais que exigem reflexão prévia.",
+                pros: ["Aumenta confiança", "Garante reflexão individual", "Engaja introvertidos"],
+                cons: ["Consome tempo se não gerenciado", "Risco de dispersão"],
+                example: "Questão: 'TCU pode sustar contrato diretamente?' Pensar > Discutir com par > Socializar.",
+                ref: "Lyman, F. (1981)"
+            },
+            {
+                id: 4,
+                title: "Think Aloud",
+                type: "Individual/Pares",
+                def: "Verbalização do processo de pensamento enquanto se resolve um problema.",
+                scenario: "Demonstração de raciocínio lógico/processual ou modelagem.",
+                pros: ["Revela etapas cognitivas", "Identifica falhas de lógica"],
+                cons: ["Intimidante para tímidos", "Difícil fazer naturalmente"],
+                example: "Aluno verbaliza análise de ato administrativo: 'Primeiro verifico a competência, depois a forma...'",
+                ref: "Van Someren, M. W., et al. (1994)"
+            },
+            {
+                id: 5,
+                title: "Casos de Estudo",
+                type: "Pequenos Grupos",
+                def: "Análise detalhada de evento real ou hipotético para extrair teoria.",
+                scenario: "Aplicação prática de teorias e resolução de problemas complexos.",
+                pros: ["Alta relevância prática", "Conecta teoria à realidade", "Engajamento"],
+                cons: ["Preparação demorada", "Discussão pode fugir do foco"],
+                example: "Análise do 'Caso Refinaria de Pasadena' sob a ótica da governança e falha de controles internos.",
+                ref: "Christensen, C. R. (1987)"
+            },
+            {
+                id: 6,
+                title: "Leitura em Grupo (Jigsaw)",
+                type: "Pequenos Grupos",
+                def: "Texto dividido em partes; grupos viram especialistas em uma parte e ensinam aos outros.",
+                scenario: "Leitura de legislações extensas, acórdãos longos ou doutrinas.",
+                pros: ["Torna leituras gerenciáveis", "Interdependência positiva"],
+                cons: ["Se um grupo falha, todos perdem", "Logística complexa"],
+                example: "Lei de Improbidade (14.230/21): Grupo A estuda Dolo, Grupo B Prescrição, Grupo C Sanções.",
+                ref: "Aronson, E. (1978)"
+            },
+            {
+                id: 7,
+                title: "Revisão por Pares",
+                type: "Individual/Pares",
+                def: "Alunos avaliam trabalho dos colegas com critérios pré-estabelecidos.",
+                scenario: "Elaboração de peças jurídicas, pareceres ou relatórios.",
+                pros: ["Desenvolve senso crítico", "Melhora qualidade final", "Feedback diverso"],
+                cons: ["Desconfiança na avaliação de colegas", "Feedback superficial"],
+                example: "Alunos trocam propostas de encaminhamento de auditoria e avaliam clareza e fundamentação.",
+                ref: "Topping, K. (1998)"
+            },
+            {
+                id: 8,
+                title: "Responder, Reagir, Replicar",
+                type: "Turma Toda",
+                def: "Estrutura de debate: Aluno 1 Responde, Aluno 2 Reage, Aluno 3 (ou 1) Replica.",
+                scenario: "Fóruns ou discussões para aprofundar argumentos.",
+                pros: ["Evita monólogos", "Estrutura o pensamento dialético"],
+                cons: ["Pode parecer artificial", "Rígido"],
+                example: "Tema: Estabilidade do servidor. A: Resposta legal. B: Reação prática (avaliação). C: Réplica.",
+                ref: "Barkley, E. F. (2009)"
+            },
+            {
+                id: 9,
+                title: "Prós e Contras",
+                type: "Individual/Pares",
+                def: "Análise comparativa listando argumentos favoráveis e desfavoráveis.",
+                scenario: "Tomada de decisão, análise de políticas ou doutrinas divergentes.",
+                pros: ["Pensamento crítico", "Visão de múltiplos lados"],
+                cons: ["Pode simplificar excessivamente (falso binarismo)"],
+                example: "Contratação Integrada. Prós: Inovação/Responsabilidade. Contras: Jogo de planilha/Orçamento impreciso.",
+                ref: "Ritchhart, R., et al. (2011)"
+            },
+            {
+                id: 10,
+                title: "Anotação Social",
+                type: "Pequenos Grupos",
+                def: "Grupo faz anotações e comentários nas margens de um texto compartilhado.",
+                scenario: "Leitura prévia de acórdãos ou legislação.",
+                pros: ["Leitura como atividade social", "Identifica dúvidas comuns"],
+                cons: ["Exige tecnologia ou cópias físicas", "Poluição visual"],
+                example: "Anotação na LINDB (art. 20) marcando termos subjetivos sobre consequencialismo.",
+                ref: "Novak, G., et al. (1999)"
+            },
+            {
+                id: 11,
+                title: "Buzz Groups",
+                type: "Pequenos Grupos",
+                def: "Grupos de 2-3 discutem tema por tempo muito curto para gerar energia.",
+                scenario: "Quebrar o gelo ou reenergizar durante palestra.",
+                pros: ["Rápido e engajante", "Baixo risco para aluno"],
+                cons: ["Barulho", "Difícil monitorar conteúdo"],
+                example: "2 minutos para listar 3 riscos de fraude em merenda escolar com o vizinho.",
+                ref: "McKeachie, W. J. (2002)"
+            },
+            {
+                id: 12,
+                title: "Complete Turn Taking",
+                type: "Pequenos Grupos",
+                def: "Todos do grupo devem falar antes que alguém fale a segunda vez.",
+                scenario: "Discussões com dominância de extrovertidos.",
+                pros: ["Equidade de participação", "Escuta ativa"],
+                cons: ["Ansiedade em tímidos", "Conversa mecânica"],
+                example: "Discussão sobre ética: Cada um cita um princípio violado sem interrupções.",
+                ref: "Kagan, S. (2009)"
+            },
+            {
+                id: 13,
+                title: "Mesas Redondas",
+                type: "Turma Toda",
+                def: "Grupo selecionado discute tópico frente à turma ou turma dividida em mesas.",
+                scenario: "Explorar perspectivas de especialistas ou papéis.",
+                pros: ["Aprofundamento temático", "Visões divergentes"],
+                cons: ["Observadores podem dispersar"],
+                example: "Simulação: Auditor, Gestor, Empresário e Cidadão discutindo qualificação técnica em editais.",
+                ref: "Brookfield, S. D., & Preskill, S. (2005)"
+            },
+            {
+                id: 14,
+                title: "Line-up (Linha de Valores)",
+                type: "Turma Toda",
+                def: "Posicionamento físico numa linha representando espectro de opinião.",
+                scenario: "Temas polêmicos ou subjetivos.",
+                pros: ["Visualização de opiniões", "Movimento físico"],
+                cons: ["Exige espaço", "Efeito manada"],
+                example: "'Judiciário deve intervir no mérito administrativo?' Alunos se posicionam entre Concordo e Discordo.",
+                ref: "Silberman, M. (1996)"
+            },
+            {
+                id: 15,
+                title: "Debates",
+                type: "Turma Toda",
+                def: "Discussão estruturada com lados opostos e tempos definidos.",
+                scenario: "Temas com dualidade clara ou jurisprudência dividida.",
+                pros: ["Oratória e argumentação", "Pesquisa"],
+                cons: ["Reforça polarização", "Foco em ganhar"],
+                example: "TCU deve fiscalizar recursos do Sistema S? Grupo A: Sim (Público). Grupo B: Não (Privado).",
+                ref: "Snider, A., & Schnurer, M. (2002)"
+            },
+            {
+                id: 16,
+                title: "Dotmocracy",
+                type: "Turma Toda",
+                def: "Votação em ideias escritas usando adesivos ou marcas.",
+                scenario: "Convergência após brainstorming ou priorização.",
+                pros: ["Democrático e visual", "Consenso rápido"],
+                cons: ["Viés de influência (votar onde tem mais)"],
+                example: "Alunos votam nas 3 propostas mais viáveis para melhorar eficiência do serviço público.",
+                ref: "Tague, N. R. (2005)"
+            },
+            {
+                id: 17,
+                title: "Snowball",
+                type: "Pequenos Grupos",
+                def: "Reflexão 1 > 2 > 4 > Todos. Consolidação progressiva.",
+                scenario: "Construção de definições complexas ou busca de consenso.",
+                pros: ["Maximiza participação", "Filtra ideias ruins"],
+                cons: ["Demorado", "Controle de tempo rígido"],
+                example: "Definir 'Erro Grosseiro' (LINDB). Individual > Duplas > Quartetos > Definição da turma.",
+                ref: "Beebe, S. A., & Masterson, J. T. (2003)"
+            },
+            {
+                id: 18,
+                title: "Fishbowl",
+                type: "Turma Toda",
+                def: "Círculo interno discute, externo observa. Papéis podem trocar.",
+                scenario: "Modelagem de discussão e análise de dinâmica.",
+                pros: ["Observação crítica", "Foca atenção"],
+                cons: ["Externos podem distrair-se"],
+                example: "Interno simula julgamento de PAD. Externo anota vícios processuais observados.",
+                ref: "Jaques, D. (2000)"
+            },
+            {
+                id: 19,
+                title: "Quescussion",
+                type: "Turma Toda",
+                def: "Discussão onde só se pode falar através de perguntas.",
+                scenario: "Exploração de complexidade e evitar preconceitos.",
+                pros: ["Pensamento inquisitivo", "Evita conflito direto"],
+                cons: ["Difícil disciplina", "Frustrante para quem quer responder"],
+                example: "Prescrição no TCU. 'Gera impunidade?' 'Impunidade é pior que insegurança?'",
+                ref: "Hyman, R. T. (1980)"
+            },
+            {
+                id: 20,
+                title: "Index Card Pass",
+                type: "Pequenos Grupos",
+                def: "Escrever resposta no cartão e passar para colega corrigir/adicionar.",
+                scenario: "Revisão colaborativa e brainstorming silencioso.",
+                pros: ["Participação anônima/silenciosa", "Múltiplos estilos"],
+                cons: ["Leitura difícil", "Fluxo trava se um demora"],
+                example: "Cartão 'Atributos do Ato Administrativo'. Aluno 1: Presunção. Aluno 2: Autoexecutoriedade...",
+                ref: "Silberman, M. (1996)"
+            }
+        ];
+
+        // --- APP LOGIC ---
+
+        // 1. Chart Initialization
+        function initChart() {
+            const ctx = document.getElementById('typeChart').getContext('2d');
+
+            // Count frequencies
+            const counts = {};
+            strategies.forEach(s => {
+                const key = s.type;
+                counts[key] = (counts[key] || 0) + 1;
+            });
+
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: Object.keys(counts),
+                    datasets: [{
+                        data: Object.values(counts),
+                        backgroundColor: [
+                            '#3b82f6', // blue-500
+                            '#10b981', // emerald-500
+                            '#f59e0b', // amber-500
+                            '#6366f1'  // indigo-500
+                        ],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'right', labels: { boxWidth: 12, font: { size: 11 } } },
+                        tooltip: {
+                            callbacks: {
+                                label: function (context) {
+                                    return ` ${context.label}: ${context.raw} estratégias`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // 2. Render Cards
+        function renderCards(filterType) {
+            const grid = document.getElementById('cardsGrid');
+            grid.innerHTML = '';
+
+            // Filter logic
+            const filtered = filterType === 'all'
+                ? strategies
+                : strategies.filter(s => s.type.includes(filterType) || (filterType === 'Grupos' && s.type.includes('Pequenos')));
+
+            // Update button styles
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if ((filterType === 'all' && btn.innerText === 'Todos') ||
+                    btn.innerText.includes(filterType.split(' ')[0])) {
+                    btn.classList.remove('bg-white', 'text-slate-600');
+                    btn.classList.add('bg-slate-800', 'text-white');
+                } else {
+                    btn.classList.add('bg-white', 'text-slate-600');
+                    btn.classList.remove('bg-slate-800', 'text-white');
+                }
+            });
+
+            filtered.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "bg-white rounded-lg shadow-sm border border-slate-200 p-5 card-hover transition-all cursor-pointer flex flex-col justify-between h-full";
+                card.onclick = () => showDetail(item.id);
+
+                // Determine icon based on type
+                let icon = '👤';
+                if (item.type.includes('Pequenos')) icon = '👥';
+                if (item.type.includes('Turma')) icon = '📢';
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wide border border-slate-100 bg-slate-50 px-2 py-1 rounded">${item.type}</span>
+                            <span class="text-xl opacity-50">${icon}</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2 leading-tight">${item.title}</h3>
+                        <p class="text-sm text-slate-600 line-clamp-3">${item.def}</p>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-slate-100 flex justify-between items-center">
+                        <span class="text-xs text-blue-600 font-medium hover:underline">Ver detalhes &rarr;</span>
+                        <span class="text-xs text-slate-400">#${item.id}</span>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // 3. Show Details
+        function showDetail(id) {
+            const s = strategies.find(i => i.id === id);
+            if (!s) return;
+
+            document.getElementById('detailTitle').innerText = s.title;
+            document.getElementById('detailType').innerText = s.type;
+            document.getElementById('detailDef').innerText = s.def;
+            document.getElementById('detailScenario').innerText = s.scenario;
+            document.getElementById('detailExample').innerText = `"${s.example}"`;
+            document.getElementById('detailRef').innerText = s.ref;
+
+            // Render lists
+            const prosList = document.getElementById('detailPros');
+            prosList.innerHTML = s.pros.map(p => `<li class="pro-bullet">${p}</li>`).join('');
+
+            const consList = document.getElementById('detailCons');
+            consList.innerHTML = s.cons.map(c => `<li class="con-bullet">${c}</li>`).join('');
+
+            // UI Reveal
+            const lab = document.getElementById('detailLab');
+            lab.classList.remove('hidden-section');
+            lab.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function closeDetail() {
+            document.getElementById('detailLab').classList.add('hidden-section');
+        }
+
+        // 4. Filter Function Wrapper
+        function filterStrategies(type) {
+            renderCards(type);
+        }
+
+        // 5. Comparator Logic
+        function initComparator() {
+            const sel1 = document.getElementById('select1');
+            const sel2 = document.getElementById('select2');
+
+            strategies.forEach(s => {
+                const opt1 = document.createElement('option');
+                opt1.value = s.id;
+                opt1.text = s.title;
+                sel1.appendChild(opt1);
+
+                const opt2 = document.createElement('option');
+                opt2.value = s.id;
+                opt2.text = s.title;
+                sel2.appendChild(opt2);
+            });
+        }
+
+        function updateComparison() {
+            const id1 = parseInt(document.getElementById('select1').value);
+            const id2 = parseInt(document.getElementById('select2').value);
+            const res = document.getElementById('comparisonResult');
+
+            if (!id1 || !id2) {
+                res.classList.add('hidden-section');
+                return;
+            }
+
+            const s1 = strategies.find(i => i.id === id1);
+            const s2 = strategies.find(i => i.id === id2);
+
+            // Populate Side A
+            document.getElementById('compTitle1').innerText = s1.title;
+            document.getElementById('compType1').innerText = s1.type;
+            document.getElementById('compPro1').innerText = s1.pros[0]; // Top pro
+            document.getElementById('compCon1').innerText = s1.cons[0]; // Top con
+            document.getElementById('compScenario1').innerText = s1.scenario;
+
+            // Populate Side B
+            document.getElementById('compTitle2').innerText = s2.title;
+            document.getElementById('compType2').innerText = s2.type;
+            document.getElementById('compPro2').innerText = s2.pros[0];
+            document.getElementById('compCon2').innerText = s2.cons[0];
+            document.getElementById('compScenario2').innerText = s2.scenario;
+
+            res.classList.remove('hidden-section');
+        }
+
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Initialization
+        window.onload = function () {
+            initChart();
+            renderCards('all');
+            initComparator();
+        };
+
+    </script>
+</body>
+
+</html>

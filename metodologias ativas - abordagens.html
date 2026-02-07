@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metodologias Ativas na Administração Pública</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+
+        .methodology-btn.active {
+            background-color: #0ea5e9;
+            /* Sky 500 */
+            color: white;
+            border-color: #0ea5e9;
+        }
+
+        .methodology-btn:hover:not(.active) {
+            background-color: #e0f2fe;
+            /* Sky 100 */
+        }
+
+        .card-shadow {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        /* Custom scrollbar for content areas */
+        .custom-scroll::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 20px;
+        }
+
+    </style>
+    <!-- Chosen Palette: Professional Blue & Slate (Trust/Gov) with Amber Accents (Action/Learning) -->
+    <!-- Application Structure Plan: 
+         1. Hero Section: Contextualizes the course and objective.
+         2. Foundations (Andragogy): Quick cards defining the learner profile.
+         3. Interactive Explorer (The Core): A split-view dashboard. Left side lists methodologies. Right side updates dynamically with Definition, Scenario (Public Admin specific), Pros/Cons.
+         4. AI Integration Flow: A step-by-step interactive visual showing how AI supports the *planning* of these specific methodologies.
+         5. Data & Impact: Visualization of retention rates and implementation complexity using Chart.js and Plotly.
+         6. References: Standard footer.
+         Why this structure? It moves from theory (Why?) to practice (What?) to innovation (How with AI?), allowing the user to drill down into specific methods relevant to their teaching context.
+    -->
+    <!-- Visualization & Content Choices:
+         - Chart.js Bar Chart: To show the "Cone of Learning" comparison (Passive vs Active retention).
+         - Plotly Scatter Plot: To map methodologies by "Preparation Effort" vs "Student Engagement", helping teachers choose based on resources.
+         - Interaction: Tab switching for detailed textual content allows deep diving without page reloads.
+         - Justification: Public Admin teachers need practical examples (e.g., Bidding Law cases) connected to abstract concepts.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+</head>
+
+<body class="text-slate-700">
+
+    <!-- Header / Hero -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <span class="text-2xl font-bold text-sky-700">Andragogia<span class="text-amber-500">.AI</span></span>
+            </div>
+            <nav class="hidden md:flex gap-6 text-sm font-medium text-slate-500">
+                <a href="#fundamentos" class="hover:text-sky-600 transition">Fundamentos</a>
+                <a href="#explorer" class="hover:text-sky-600 transition">Explorador</a>
+                <a href="#ai-integration" class="hover:text-sky-600 transition">IA no Planejamento</a>
+                <a href="#dados" class="hover:text-sky-600 transition">Dados & Impacto</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-16">
+
+        <!-- Intro Section -->
+        <section class="text-center space-y-4">
+            <h1 class="text-4xl md:text-5xl font-bold text-slate-900 tracking-tight">Metodologias Ativas & Inteligência
+                Artificial</h1>
+            <p class="text-lg text-slate-600 max-w-3xl mx-auto">
+                Um guia interativo para professores de escolas de governo e administração pública. Explore como
+                modernizar o ensino jurídico e administrativo combinando andragogia com tecnologias emergentes.
+            </p>
+        </section>
+
+        <!-- Section 1: Foundations of Andragogy -->
+        <section id="fundamentos" class="scroll-mt-20">
+            <div class="mb-6 border-l-4 border-amber-500 pl-4">
+                <h2 class="text-2xl font-bold text-slate-800">O Aluno Servidor Público</h2>
+                <p class="text-slate-500 mt-1">Antes de escolher o método, entenda quem aprende. O adulto na
+                    administração pública busca aplicabilidade imediata.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div
+                    class="bg-white p-6 rounded-xl card-shadow border border-slate-100 hover:border-sky-200 transition duration-300">
+                    <div class="text-sky-600 text-3xl mb-3 font-bold">01</div>
+                    <h3 class="text-lg font-bold text-slate-800 mb-2">Autonomia</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        O servidor precisa ser autodirigido. O papel do professor muda de transmissor para facilitador,
+                        permitindo que o aluno gerencie seu ritmo e foco.
+                    </p>
+                </div>
+                <!-- Card 2 -->
+                <div
+                    class="bg-white p-6 rounded-xl card-shadow border border-slate-100 hover:border-sky-200 transition duration-300">
+                    <div class="text-sky-600 text-3xl mb-3 font-bold">02</div>
+                    <h3 class="text-lg font-bold text-slate-800 mb-2">Experiência Prévia</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        O conhecimento tácito do dia a dia da repartição é a base. O aprendizado deve conectar o novo
+                        conteúdo aos problemas reais que eles já enfrentam.
+                    </p>
+                </div>
+                <!-- Card 3 -->
+                <div
+                    class="bg-white p-6 rounded-xl card-shadow border border-slate-100 hover:border-sky-200 transition duration-300">
+                    <div class="text-sky-600 text-3xl mb-3 font-bold">03</div>
+                    <h3 class="text-lg font-bold text-slate-800 mb-2">Aplicação Prática</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        "Como isso resolve o processo que está na minha mesa?" O foco é na resolução de problemas e na
+                        melhoria imediata do serviço público.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Methodology Explorer (The Core Interactive Component) -->
+        <section id="explorer" class="scroll-mt-20">
+            <div class="mb-6 border-l-4 border-sky-500 pl-4">
+                <h2 class="text-2xl font-bold text-slate-800">Explorador de Metodologias</h2>
+                <p class="text-slate-500 mt-1">Selecione uma abordagem para ver cenários de aplicação em Controle
+                    Externo e Direito Administrativo.</p>
+            </div>
+
+            <div
+                class="bg-white rounded-2xl card-shadow overflow-hidden flex flex-col lg:flex-row min-h-[600px] border border-slate-200">
+                <!-- Sidebar List -->
+                <div class="w-full lg:w-1/4 bg-slate-50 border-r border-slate-200 p-4 space-y-2">
+                    <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3 px-2">Abordagens</p>
+                    <div id="method-list" class="flex flex-col gap-2">
+                        <!-- Generated via JS -->
+                    </div>
+                </div>
+
+                <!-- Content Area -->
+                <div class="w-full lg:w-3/4 p-6 lg:p-10 relative">
+                    <div id="method-content" class="h-full flex flex-col">
+                        <!-- Dynamic Content Header -->
+                        <div class="flex justify-between items-start mb-6">
+                            <div>
+                                <h3 id="detail-title" class="text-3xl font-bold text-slate-800 mb-2">Selecione uma
+                                    Metodologia</h3>
+                                <span id="detail-tag"
+                                    class="inline-block bg-amber-100 text-amber-800 text-xs px-2 py-1 rounded font-semibold uppercase tracking-wide hidden">Intermediário</span>
+                            </div>
+                        </div>
+
+                        <!-- Content Grid -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 flex-grow">
+                            <!-- Left Column: Def & Scenario -->
+                            <div class="space-y-6">
+                                <div>
+                                    <h4 class="text-sm font-bold text-sky-600 uppercase mb-2">Definição</h4>
+                                    <p id="detail-def" class="text-slate-600 leading-relaxed">Clique em uma opção à
+                                        esquerda para começar a explorar.</p>
+                                </div>
+                                <div class="bg-sky-50 p-5 rounded-lg border border-sky-100">
+                                    <h4 class="text-sm font-bold text-sky-700 uppercase mb-2">Exemplo na Adm. Pública
+                                    </h4>
+                                    <p id="detail-example" class="text-slate-700 text-sm italic leading-relaxed">...</p>
+                                </div>
+                            </div>
+
+                            <!-- Right Column: Pros/Cons & AI Tip -->
+                            <div class="space-y-6">
+                                <div>
+                                    <h4 class="text-sm font-bold text-emerald-600 uppercase mb-2">Vantagens</h4>
+                                    <ul id="detail-pros" class="list-disc list-inside text-sm text-slate-600 space-y-1">
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-rose-500 uppercase mb-2">Desafios</h4>
+                                    <ul id="detail-cons" class="list-disc list-inside text-sm text-slate-600 space-y-1">
+                                    </ul>
+                                </div>
+                                <div class="mt-auto border-t border-slate-100 pt-4">
+                                    <div class="flex items-start gap-3">
+                                        <div class="bg-indigo-100 p-2 rounded text-indigo-600 text-xl font-bold">AI
+                                        </div>
+                                        <div>
+                                            <h4 class="text-sm font-bold text-indigo-900">Potencializador com IA</h4>
+                                            <p id="detail-ai" class="text-xs text-indigo-700 mt-1">...</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: AI Integration Flow -->
+        <section id="ai-integration" class="bg-slate-900 rounded-3xl p-8 md:p-12 text-white scroll-mt-20 shadow-2xl">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+                <div class="lg:col-span-1 space-y-6">
+                    <h2 class="text-3xl font-bold text-white">Planejamento Assistido por IA</h2>
+                    <p class="text-slate-300 leading-relaxed">
+                        A Inteligência Artificial não substitui o professor, mas atua como um "copiloto" na construção
+                        de metodologias ativas complexas.
+                        <br><br>
+                        Clique nos estágios para ver como a IA acelera a implementação.
+                    </p>
+                    <div class="flex flex-col gap-3">
+                        <button onclick="updateAIStage(0)"
+                            class="ai-stage-btn active text-left px-4 py-3 rounded-lg border border-indigo-500 bg-indigo-600/50 hover:bg-indigo-600 transition flex justify-between items-center group">
+                            <span class="font-semibold">1. Criação de Casos</span>
+                            <span class="text-indigo-300 group-hover:text-white">&rarr;</span>
+                        </button>
+                        <button onclick="updateAIStage(1)"
+                            class="ai-stage-btn text-left px-4 py-3 rounded-lg border border-slate-700 hover:bg-indigo-900/50 transition flex justify-between items-center group">
+                            <span class="font-semibold">2. Personalização</span>
+                            <span class="text-slate-500 group-hover:text-white">&rarr;</span>
+                        </button>
+                        <button onclick="updateAIStage(2)"
+                            class="ai-stage-btn text-left px-4 py-3 rounded-lg border border-slate-700 hover:bg-indigo-900/50 transition flex justify-between items-center group">
+                            <span class="font-semibold">3. Análise de Dados</span>
+                            <span class="text-slate-500 group-hover:text-white">&rarr;</span>
+                        </button>
+                    </div>
+                </div>
+                <div
+                    class="lg:col-span-2 flex items-center justify-center bg-slate-800/50 rounded-2xl border border-slate-700 p-8">
+                    <div id="ai-stage-content" class="text-center max-w-lg animate-fade-in">
+                        <div class="text-5xl mb-6">🎲</div>
+                        <h3 class="text-2xl font-bold text-amber-400 mb-4">Geração de Cenários Complexos</h3>
+                        <p class="text-slate-300 mb-6 text-lg">
+                            Em métodos como <strong>PBL</strong> ou <strong>Estudo de Caso</strong>, criar um problema
+                            realista de licitação ou ética leva horas.
+                        </p>
+                        <div
+                            class="bg-slate-900 p-4 rounded text-left font-mono text-sm text-green-400 border-l-4 border-green-500">
+                            Prompt: "Crie um cenário de irregularidade em contrato de obras públicas contendo: 2
+                            aditivos suspeitos, 1 erro de projeto básico e 3 personagens com interesses conflitantes."
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Visual Data Analytics -->
+        <section id="dados" class="scroll-mt-20">
+            <div class="mb-8 border-l-4 border-emerald-500 pl-4">
+                <h2 class="text-2xl font-bold text-slate-800">Panorama de Efetividade e Esforço</h2>
+                <p class="text-slate-500 mt-1">Comparando a retenção de conhecimento e a complexidade de implementação.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Chart 1: Retention Rates (Bar) -->
+                <div class="bg-white p-6 rounded-xl card-shadow border border-slate-100">
+                    <h3 class="text-lg font-bold text-slate-700 mb-4 text-center">Pirâmide de Aprendizagem (Retenção
+                        Estimada)</h3>
+                    <div class="chart-container">
+                        <canvas id="retentionChart"></canvas>
+                    </div>
+                    <p class="text-xs text-center text-slate-400 mt-2">Baseado na adaptação de Edgars Dale. Atividades
+                        ativas geram maior fixação.</p>
+                </div>
+
+                <!-- Chart 2: Complexity vs Impact (Scatter) -->
+                <div class="bg-white p-6 rounded-xl card-shadow border border-slate-100">
+                    <h3 class="text-lg font-bold text-slate-700 mb-4 text-center">Matriz de Decisão: Esforço vs.
+                        Engajamento</h3>
+                    <div class="chart-container">
+                        <div id="scatterPlot" style="width: 100%; height: 100%;"></div>
+                    </div>
+                    <p class="text-xs text-center text-slate-400 mt-2">Escolha métodos adequados ao tempo de
+                        planejamento disponível.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- References Section -->
+        <footer class="mt-12 border-t border-slate-200 pt-8 text-slate-500 text-sm">
+            <h4 class="font-bold text-slate-700 mb-4 uppercase tracking-wide">Referências Bibliográficas</h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <ul class="space-y-2">
+                    <li>• <strong>Bacich, L., & Moran, J.</strong> (2018). <em>Metodologias Ativas para uma Educação
+                            Inovadora</em>. Penso Editora.</li>
+                    <li>• <strong>Bergmann, J., & Sams, A.</strong> (2012). <em>Flip Your Classroom: Reach Every Student
+                            in Every Class Every Day</em>. ISTE.</li>
+                </ul>
+                <ul class="space-y-2">
+                    <li>• <strong>Knowles, M. S.</strong> (1980). <em>The Modern Practice of Adult Education: From
+                            Pedagogy to Andragogy</em>. New York: Cambridge.</li>
+                    <li>• <strong>Mazur, E.</strong> (1997). <em>Peer Instruction: A User's Manual</em>. Prentice Hall.
+                    </li>
+                </ul>
+            </div>
+            <div class="mt-8 text-center text-slate-400">
+                <p>Gerado para Curso de Formação de Professores em Administração Pública | 2024</p>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // --- DATA STORE ---
+        const methodologies = [
+            {
+                id: 'pbl',
+                title: 'Problem-Based Learning (PBL)',
+                tag: 'Alta Complexidade',
+                def: 'Método onde o aprendizado ocorre através da resolução de problemas complexos e abertos, sem uma única resposta correta. O problema guia o estudo.',
+                example: '<strong>Cenário:</strong> Uma equipe de auditoria recém-formada recebe um dossiê incompleto sobre uma licitação de TI. <br><br><strong>Tarefa:</strong> Identificar as lacunas legais baseadas na Nova Lei de Licitações e propor o plano de auditoria.',
+                pros: ['Desenvolve pensamento crítico e analítico', 'Simula a realidade do trabalho', 'Alta retenção de conhecimento'],
+                cons: ['Exige muito tempo de preparação do caso', 'Pode gerar ansiedade em alunos acostumados com aulas expositivas'],
+                ai: 'Use a IA para gerar as "pistas" e "ruídos" do caso, criando documentos fictícios (e-mails, planilhas) para análise.'
+            },
+            {
+                id: 'flipped',
+                title: 'Sala de Aula Invertida',
+                tag: 'Média Complexidade',
+                def: 'Os alunos estudam a teoria em casa (vídeos, textos) e usam o tempo de aula para discussões, tirar dúvidas e atividades práticas.',
+                example: '<strong>Pré-aula:</strong> Leitura dos artigos sobre "Dispensa de Licitação". <br><br><strong>Em aula:</strong> O professor apresenta 5 casos curtos e os alunos devem votar se cabe ou não dispensa, justificando com a lei lida.',
+                pros: ['Otimiza o tempo do especialista/professor', 'Respeita o ritmo individual de estudo prévio'],
+                cons: ['Depende da disciplina do aluno em estudar antes', 'Risco de aula vazia se ninguém ler o material'],
+                ai: 'A IA pode resumir a legislação em tópicos simples ou criar quizzes de verificação para os alunos fazerem antes da aula.'
+            },
+            {
+                id: 'gamification',
+                title: 'Gamificação',
+                tag: 'Alta Engajamento',
+                def: 'Uso de elementos de design de jogos (pontos, ranking, badges) em contextos de não-entretenimento para motivar ações e comportamentos.',
+                example: '<strong>Curso de Processo Administrativo:</strong> Os alunos ganham badges ("Auditor Júnior", "Conselheiro") ao completar módulos. Um ranking mostra quem identificou mais erros em processos simulados.',
+                pros: ['Aumenta drasticamente a motivação', 'Feedback imediato sobre o progresso'],
+                cons: ['Pode infantilizar se mal desenhado', 'Risco de focar nos pontos e não no aprendizado'],
+                ai: 'A IA pode gerar narrativas ramificadas (RPG) onde as escolhas do aluno mudam o desfecho de um processo ético.'
+            },
+            {
+                id: 'peer',
+                title: 'Peer Instruction (Pares)',
+                tag: 'Rápida Aplicação',
+                def: 'Método interativo onde o instrutor faz uma questão conceitual (Concept Test), os alunos respondem individualmente e, depois, discutem com o colega para convencer da sua resposta.',
+                example: '<strong>Tema: Improbidade Administrativa.</strong> Professor lança questão polêmica. Alunos votam. Se houver divergência (30-70%), eles têm 2 minutos para convencer o colega ao lado antes de revotar.',
+                pros: ['Força o aluno a verbalizar e defender argumentos', 'Feedback em tempo real para o professor'],
+                cons: ['Exige questões conceituais muito bem elaboradas', 'Requer ambiente seguro para erro'],
+                ai: 'Peça à IA para gerar "Questões conceituais com distratores plausíveis" sobre temas densos como Direito Constitucional.'
+            },
+            {
+                id: 'studycase',
+                title: 'Estudo de Caso',
+                tag: 'Clássico',
+                def: 'Análise detalhada de um evento, pessoa ou situação real/fictícia para explorar princípios complexos e ambiguidade.',
+                example: '<strong>Caso Real:</strong> Análise da reconstrução de infraestrutura pós-desastre. <br><br><strong>Foco:</strong> Quais princípios da legalidade vs. eficiência foram tensionados? O que o gestor deveria ter priorizado?',
+                pros: ['Conecta teoria à prática complexa', 'Excelente para discutir ética e tomada de decisão'],
+                cons: ['Difícil encontrar casos reais bem documentados', 'Discussão pode dispersar sem mediação forte'],
+                ai: 'Use a IA para anonimizar casos reais de jurisprudência ou para criar "variáveis" alternativas ("E se o orçamento fosse metade?").'
+            }
+        ];
+
+        const aiStages = [
+            {
+                icon: '🎲',
+                title: 'Geração de Cenários Complexos',
+                text: 'Em métodos como <strong>PBL</strong> ou <strong>Estudo de Caso</strong>, criar um problema realista de licitação ou ética leva horas. A IA gera bases de fatos, personagens e documentos fictícios em segundos.',
+                prompt: 'Prompt: "Crie um cenário de irregularidade em contrato de obras públicas contendo: 2 aditivos suspeitos e 1 erro de projeto básico."'
+            },
+            {
+                icon: '🎯',
+                title: 'Personalização e Trilha',
+                text: 'Para <strong>Sala de Aula Invertida</strong>, a IA pode adaptar o material de leitura. Se o aluno é engenheiro, foca na técnica; se é advogado, foca na lei. Ela cria resumos adaptativos.',
+                prompt: 'Prompt: "Explique o conceito de Atos Administrativos usando analogias de construção civil para uma turma de engenheiros."'
+            },
+            {
+                icon: '📊',
+                title: 'Análise de Respostas',
+                text: 'No <strong>Peer Instruction</strong> ou fóruns, a IA analisa padrões nas respostas dos alunos, identificando onde a turma "travou" conceitualmente, permitindo intervenção cirúrgica do professor (Just-in-Time Teaching).',
+                prompt: 'Prompt: "Analise essas 50 respostas curtas sobre Lei de Responsabilidade Fiscal e agrupe os 3 principais erros conceituais."'
+            }
+        ];
+
+        // --- DOM ELEMENTS ---
+        const methodListEl = document.getElementById('method-list');
+        const detailTitle = document.getElementById('detail-title');
+        const detailTag = document.getElementById('detail-tag');
+        const detailDef = document.getElementById('detail-def');
+        const detailExample = document.getElementById('detail-example');
+        const detailPros = document.getElementById('detail-pros');
+        const detailCons = document.getElementById('detail-cons');
+        const detailAi = document.getElementById('detail-ai');
+        const aiStageContent = document.getElementById('ai-stage-content');
+
+        // --- INITIALIZATION ---
+        function init() {
+            renderMethodList();
+            selectMethod(0); // Select first by default
+            initCharts();
+        }
+
+        // --- RENDER LOGIC ---
+        function renderMethodList() {
+            methodListEl.innerHTML = '';
+            methodologies.forEach((m, index) => {
+                const btn = document.createElement('button');
+                btn.className = `methodology-btn w-full text-left px-4 py-3 rounded-lg text-sm font-medium transition-colors border border-transparent flex justify-between items-center group ${index === 0 ? 'active' : 'text-slate-600'}`;
+                btn.innerHTML = `<span>${m.title}</span> <span class="opacity-0 group-hover:opacity-100 transition-opacity">→</span>`;
+                btn.onclick = () => {
+                    document.querySelectorAll('.methodology-btn').forEach(b => {
+                        b.classList.remove('active', 'bg-sky-500', 'text-white');
+                        b.classList.add('text-slate-600');
+                    });
+                    btn.classList.remove('text-slate-600');
+                    btn.classList.add('active');
+                    selectMethod(index);
+                };
+                methodListEl.appendChild(btn);
+            });
+        }
+
+        function selectMethod(index) {
+            const m = methodologies[index];
+            // Fade out effect could be added here, but direct update is snappier
+            detailTitle.textContent = m.title;
+            detailTag.textContent = m.tag;
+            detailTag.classList.remove('hidden');
+            detailDef.textContent = m.def;
+            detailExample.innerHTML = m.example;
+
+            detailPros.innerHTML = m.pros.map(p => `<li class="flex items-start"><span class="mr-2 text-emerald-500">✓</span>${p}</li>`).join('');
+            detailCons.innerHTML = m.cons.map(c => `<li class="flex items-start"><span class="mr-2 text-rose-500">⚠</span>${c}</li>`).join('');
+            detailAi.textContent = m.ai;
+        }
+
+        function updateAIStage(index) {
+            const s = aiStages[index];
+            const contentDiv = document.getElementById('ai-stage-content');
+
+            // Visual feedback on buttons
+            document.querySelectorAll('.ai-stage-btn').forEach((btn, i) => {
+                if (i === index) {
+                    btn.classList.add('bg-indigo-600/50', 'border-indigo-500', 'text-white');
+                    btn.classList.remove('border-slate-700', 'text-slate-400');
+                } else {
+                    btn.classList.remove('bg-indigo-600/50', 'border-indigo-500', 'text-white');
+                    btn.classList.add('border-slate-700');
+                }
+            });
+
+            // Update content
+            contentDiv.innerHTML = `
+                <div class="text-5xl mb-6 animate-bounce">${s.icon}</div>
+                <h3 class="text-2xl font-bold text-amber-400 mb-4">${s.title}</h3>
+                <p class="text-slate-300 mb-6 text-lg">${s.text}</p>
+                <div class="bg-slate-900 p-4 rounded text-left font-mono text-sm text-green-400 border-l-4 border-green-500 shadow-inner">
+                    ${s.prompt}
+                </div>
+            `;
+        }
+
+        // --- CHARTS ---
+        function initCharts() {
+            // Chart.js - Retention Pyramid
+            const ctx = document.getElementById('retentionChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Aula Expositiva', 'Leitura', 'Audiovisual', 'Demonstração', 'Discussão em Grupo', 'Prática', 'Ensinar aos Outros'],
+                    datasets: [{
+                        label: 'Taxa de Retenção Média (%)',
+                        data: [5, 10, 20, 30, 50, 75, 90],
+                        backgroundColor: [
+                            '#94a3b8', '#94a3b8', '#94a3b8', '#94a3b8', // Passive colors
+                            '#f59e0b', '#f97316', '#ea580c' // Active colors (Amber/Orange)
+                        ],
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function (context) {
+                                    return context.parsed.y + '% - ' + (context.parsed.y > 40 ? 'Metodologia Ativa' : 'Metodologia Passiva');
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: { beginAtZero: true, max: 100 }
+                    }
+                }
+            });
+
+            // Plotly - Scatter Plot (Effort vs Engagement)
+            // Note: Plotly is great for scatters with text annotations
+            const trace1 = {
+                x: [2, 4, 8, 9, 6], // Effort (1-10)
+                y: [4, 6, 9, 8, 7], // Engagement (1-10)
+                mode: 'markers+text',
+                type: 'scatter',
+                text: ['Aula Invertida', 'Peer Instruction', 'Gamificação', 'PBL', 'Estudo de Caso'],
+                textposition: 'top center',
+                marker: { size: 14, color: '#0ea5e9' }
+            };
+
+            const layout = {
+                margin: { t: 20, r: 20, b: 40, l: 40 },
+                xaxis: { title: 'Esforço de Preparação (Professor)', range: [0, 10] },
+                yaxis: { title: 'Engajamento do Aluno', range: [0, 10] },
+                hovermode: 'closest',
+                paper_bgcolor: 'rgba(0,0,0,0)',
+                plot_bgcolor: 'rgba(0,0,0,0)'
+            };
+
+            Plotly.newPlot('scatterPlot', [trace1], layout, { displayModeBar: false, responsive: true });
+        }
+
+        // Run
+        window.addEventListener('DOMContentLoaded', init);
+
+    </script>
+</body>
+
+</html>
